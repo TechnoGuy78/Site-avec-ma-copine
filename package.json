@@ -1,0 +1,6 @@
+{
+  "name": "nos-soirees-a-deux",
+  "private": true,
+  "type": "module",
+  "scripts": { "local": "node outils/serveur-local.js" }
+}
