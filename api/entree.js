@@ -1,6 +1,7 @@
 // Connexion par code secret. Le hash Redis « acces » contient :
 //   code : le code, salé et haché ; il n'est jamais écrit dans ce dépôt
 //   salon : le salon du couple, choisi à la première connexion réussie
+//   deco : leur décor {hero, miel, ciel, mot}, la scène d'accueil, un avatar par joueur et une phrase
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { CODE, guard, redis, reply } from '../lib/commun.js';
 
@@ -43,9 +44,25 @@ export const POST = guard(async request => {
   return reply({ room: salon });
 });
 
-// Choisit le code une fois pour toutes : refusé dès qu'il en existe un
+// Le décor, seulement pour qui connaît le salon du couple
+export const GET = guard(async request => {
+  const s = new URL(request.url).searchParams.get('s') || '';
+  if (!CODE.test(s)) return reply({ error: 'bad_code' }, 400);
+  const [salon, deco] = await redis(['HGET', 'acces', 'salon'], ['HGET', 'acces', 'deco']);
+  return salon === s ? reply({ deco: deco ? JSON.parse(deco) : null }) : reply({ error: 'forbidden' }, 403);
+});
+
+// {code} choisit le code, une seule fois. {code, deco} change le décor, avec le bon code.
 export const PUT = guard(async request => {
   const b = await read(request);
+  if (b?.deco) {
+    const no = await refuse(request, b.code);
+    if (no) return no;
+    const text = JSON.stringify(b.deco);
+    if (text.length > 100_000) return reply({ error: 'too_big' }, 413);
+    await redis(['HSET', 'acces', 'deco', text]);
+    return reply({ ok: true });
+  }
   if (!DIGITS.test(b?.code || '')) return reply({ error: 'bad_code' }, 400);
   const salt = randomBytes(16).toString('hex');
   const [fresh] = await redis(['HSETNX', 'acces', 'code', `${salt}:${hash(b.code, salt).toString('hex')}`]);
