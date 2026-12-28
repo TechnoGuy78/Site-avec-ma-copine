@@ -1,38 +1,11 @@
+import { CODE, guard, redis, reply } from '../lib/commun.js';
+
 // Synchronise un salon entre deux téléphones. Un salon est un hash Redis « salon:<code> » :
-//   partie, fin, j0, j1, s0, s1 : {v, d}, une version et une donnée
+//   partie, fin, j0, j1, s0, s1, e0, e1 : {v, d}, une version et une donnée
 //   p0, p1 : {id, t}, le dernier signe de vie de chaque joueur
-const KEYS = ['partie', 'fin', 'j0', 'j1', 's0', 's1'];
-const CODE = /^[a-z0-9]{16}$/;
+const KEYS = ['partie', 'fin', 'j0', 'j1', 's0', 's1', 'e0', 'e1'];
 const MAX = 300_000;
 const KEEP = 180 * 24 * 3600;
-
-const reply = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
-
-async function redis(...commands) {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) throw Object.assign(new Error('Base de données non reliée'), { code: 'no_db' });
-  const r = await fetch(`${url}/pipeline`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${token}` },
-    body: JSON.stringify(commands),
-    signal: AbortSignal.timeout(8000),
-  });
-  if (!r.ok) throw new Error(`Redis ${r.status}`);
-  const out = await r.json();
-  const bad = out.find(x => x.error);
-  if (bad) throw new Error(bad.error);
-  return out.map(x => x.result);
-}
-
-const guard = f => async request => {
-  try {
-    return await f(request);
-  } catch (e) {
-    console.error(e);
-    return reply({ error: e.code || 'unavailable' }, 503);
-  }
-};
 
 // Ne renvoie que ce qui a changé : le téléphone annonce les versions qu'il connaît déjà
 export const GET = guard(async request => {

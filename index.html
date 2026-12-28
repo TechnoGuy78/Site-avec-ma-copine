@@ -26,6 +26,8 @@ button{cursor:pointer;border:0;min-height:44px;touch-action:manipulation}
 
 .hero{position:relative;height:clamp(370px,38vw,500px);background:var(--wall);overflow:hidden}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.frise{height:28px;background-size:28px;background-position:50%}
 .hero div{position:relative;max-width:1240px;margin:auto;padding:clamp(20px,4vw,44px) max(4vw,16px)}
 .hero h1{font-size:clamp(36px,6.5vw,52px)}
 .hero p{margin-top:8px;max-width:min(25ch,54vw);font-size:17px;color:#ffdcd9}
@@ -93,6 +95,19 @@ footer button{background:none;text-decoration:underline;font-weight:600;color:va
 .fill{flex:1;min-height:0;position:relative}
 .fill canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 .hint{text-align:center;font-size:14px;padding:6px 12px;color:var(--soft)}
+#stk{display:flex;gap:6px;justify-content:center;padding:8px max(2vw,8px) calc(8px + env(safe-area-inset-bottom));background:var(--dark)}
+#stk button{flex:0 1 60px;height:56px;padding:6px;border-radius:14px;background:var(--panel);transition:transform .12s}
+#stk button:active{transform:scale(.86)}#stk button:disabled{opacity:.35}
+#stk svg{width:100%;height:100%;display:block}
+#fly{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:8}
+#fly>*{position:absolute;left:var(--x);top:var(--y);width:var(--z);margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);opacity:var(--o);animation:stick var(--d) both}
+#fly svg{width:100%;display:block}
+#fly .up{animation-name:rise}
+#fly p{font:400 clamp(26px,8vw,48px)/1.1 var(--t);text-align:center;color:var(--sun);text-shadow:0 3px 0 var(--dark)}
+@keyframes stick{0%{opacity:0;transform:scale(.2) rotate(-25deg)}12%{opacity:var(--o);transform:scale(1.12) rotate(var(--a))}20%,75%{opacity:var(--o);transform:scale(1) rotate(var(--a))}100%{opacity:0;transform:translateY(-60px) scale(.9) rotate(var(--a))}}
+@keyframes rise{0%{opacity:0;transform:none}15%{opacity:var(--o)}100%{opacity:0;transform:translateY(-75vh) rotate(var(--a))}}
+.shake{animation:shake .7s}
+@keyframes shake{0%,100%{transform:none}15%,45%,75%{transform:translate(-12px,4px) rotate(-1.5deg)}30%,60%,90%{transform:translate(12px,-4px) rotate(1.5deg)}}
 .tools{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px;justify-content:center;align-items:center}
 .tools button{border-radius:99px;padding:0 14px;background:var(--panel);font-weight:600}
 .tools .sw{width:44px;padding:0;background:var(--k);border:3px solid #0000;box-shadow:inset 0 0 0 2px #ffffff55}
@@ -116,6 +131,12 @@ footer button{background:none;text-decoration:underline;font-weight:600;color:va
 .link>div{max-width:1240px;margin:auto;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
 .link p{flex:1 1 260px;font-weight:600}
 .link .btn{padding:8px 18px;font-size:16px}
+.login{background:var(--panel)}
+.login form,.login>div{max-width:1240px;margin:auto;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.login label,.login p{flex:1 1 200px;font-weight:600}
+.login input{width:9.5em;height:46px;border:0;border-radius:99px;padding:0 18px;background:var(--ink);color:var(--dark);font-weight:800;letter-spacing:.18em}
+.login .btn{padding:8px 18px;font-size:16px}
+.login output{flex-basis:100%;color:var(--sun);font-weight:600}.login output:empty{display:none}
 .box:disabled{opacity:.45;cursor:default;transform:none}
 .duel input[readonly]{border-bottom-style:dotted}
 .note{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:520px;background:var(--ink);color:var(--dark);border-radius:14px;padding:14px 18px;font-weight:600;z-index:9;box-shadow:0 8px 0 #21040f}
@@ -154,10 +175,15 @@ footer button{background:none;text-decoration:underline;font-weight:600;color:va
       <path d="M598 388h88v52h-88z" fill="#2b62c9"/><g fill="#183a80"><circle cx="612" cy="401" r="6"/><circle cx="632" cy="401" r="6"/><circle cx="652" cy="401" r="6"/><circle cx="672" cy="401" r="6"/></g><g fill="#ff6f59"><circle cx="612" cy="427" r="6"/><circle cx="632" cy="414" r="6"/><circle cx="652" cy="427" r="6"/></g><g fill="#ffd766"><circle cx="632" cy="427" r="6"/><circle cx="612" cy="414" r="6"/><circle cx="672" cy="427" r="6"/></g><g fill="#183a80"><circle cx="652" cy="414" r="6"/><circle cx="672" cy="414" r="6"/></g>
       <path d="M544 412h28v28h-28z" fill="#fff1ea"/><path d="M544 418c-14-1-14 17 0 16" fill="none" stroke="#fff1ea" stroke-width="5"/><path d="M710 412h28v28h-28z" fill="#79cdf5"/><path d="M738 418c14-1 14 17 0 16" fill="none" stroke="#79cdf5" stroke-width="5"/><path d="M553 404q-6-8 0-15t0-14M724 404q-6-8 0-15t0-14" stroke="#ffdcd9" stroke-width="3" fill="none" stroke-linecap="round"/></g>
     </svg>
-    <div><h1>Nos soirées à deux</h1><p>Un canapé, un écran ou deux, et de quoi se départager.</p></div>
+    <div><h1 id="title">Nos soirées à deux</h1><p id="mot">Un canapé, un écran ou deux, et de quoi se départager.</p></div>
   </section>
+  <div class="frise" hidden></div>
   <section class="modes"><nav aria-label="Façon de jouer"><a href="#ecran" id="m0">Partage d’écran<small>Un seul appareil pour deux</small></a><a href="#tel" id="m1">Chacun sur son tel<small>Deux appareils, une partie</small></a></nav></section>
   <section class="link" id="link" hidden><div><p id="state" aria-live="polite"></p><button class="btn" id="join" hidden></button><button class="btn" id="invite" hidden>Envoyer le lien</button><button class="btn alt" id="swap" hidden></button></div></section>
+  <section class="login" id="login" hidden>
+    <form id="lf"><label for="code">Vous avez un code secret ?</label><input id="code" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 chiffres" autocomplete="current-password" required><button class="btn">Entrer</button><output id="lerr" aria-live="polite"></output></form>
+    <div id="lwho" hidden><p>C’est bon ! Tu es qui ?</p><button class="btn"></button><button class="btn alt"></button></div>
+  </section>
   <section class="duel"><form id="names">
     <label><span id="l0">Joueur rouge</span><input id="n0" maxlength="14" placeholder="Ton prénom" autocomplete="off"></label>
     <output id="total" aria-label="Victoires">0 – 0</output>
@@ -167,12 +193,15 @@ footer button{background:none;text-decoration:underline;font-weight:600;color:va
     <header><h2>On joue à quoi ?</h2><button class="btn" id="rand">Choisis pour nous</button></header>
     <div class="boxes" id="boxes"></div>
   </section>
-  <footer><span id="foot"></span> <button id="reset">Remettre les scores à zéro</button></footer>
+  <div class="frise" hidden></div>
+  <footer><span id="foot"></span> <button id="reset">Remettre les scores à zéro</button> <button id="out" hidden>Se déconnecter</button></footer>
 </main>
 <section id="play" hidden>
   <header><button id="back">Retour</button><h2 id="gname"></h2><div id="tally"></div></header>
   <div id="stage"></div>
+  <div id="stk" role="group" aria-label="Stickers" hidden></div>
 </section>
+<div id="fly" aria-hidden="true"></div>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -222,7 +251,7 @@ const on=(t,e,f,o)=>{t.addEventListener(e,f,o);clean.push(()=>t.removeEventListe
 const later=(f,ms)=>{const t=setTimeout(f,ms);clean.push(()=>clearTimeout(t));return t};
 const stop=()=>{clean.forEach(f=>f());clean=[]};
 const tally=()=>{const w=tel?R.wins(cur?.id):S.w[cur?.id]||[0,0];$('#tally').innerHTML=cur?.solo?'':`<span class="ca">${w[0]}</span> – <span class="cb">${w[1]}</span>`};
-const launch=()=>{stop();stage.innerHTML='';tally();tel?R.open():cur.start()};
+const launch=()=>{stop();bar(false);stage.innerHTML='';tally();tel?R.open():cur.start()};
 const finish=(who,line='')=>{
   if(who!=null){const w=S.w[cur.id]||=[0,0];w[who]++;save();tally()}
   const d=document.createElement('div');d.className='end';
@@ -412,7 +441,7 @@ const GAMES=[
    partie : la partie en cours, tirages compris. fin : la dernière partie terminée.
    j0 et j1 : les coups de chacun. s0 et s1 : prénom et victoires. Chacun n'écrit que ses propres
    coups et les deux appareils rejouent la même partie, donc aucune écriture ne peut en écraser une autre. */
-const R={room:'',me:0,known:{},part:null,fin:null,j:[{},{}],s:[{},{}],here:false,ready:false,err:'',view:null,over:false};
+const R={room:'',me:0,known:{},part:null,fin:null,j:[{},{}],s:[{},{}],e:[[],[]],here:false,ready:false,err:'',view:null,over:false};
 R.wins=id=>[0,1].map(i=>+R.s[i].w?.[id]||0);
 R.of=i=>{const d=R.j[i],ok=d&&d.id===R.part?.id;return{...(ok?d:{}),id:R.part?.id,m:ok&&Array.isArray(d.m)?d.m:[]}};
 const jobs={};
@@ -425,8 +454,33 @@ const put=f=>{const d=structuredClone(R.of(R.me));f(d);R.j[R.me]=d;write('j'+R.m
 const start=id=>{const g=TEL.find(g=>g.id===id);R.part={g:id,id:Math.random().toString(36).slice(2,10),t:Date.now(),first:Math.random()*2|0,q:g.deal?g.deal():[]};R.over=false;write('partie',R.part);if(location.hash==='#tel-'+id)launch();else location.hash='tel-'+id};
 R.open=()=>{R.view=null;R.over=false;R.key='';if(!R.ready)return screen('<h3>Connexion…</h3>');if(R.part?.g!==cur.id)return screen(`<h3>${cur.n}</h3><p>${cur.s}</p><button class="btn" id="nw">Lancer la partie</button>`),$('#nw').onclick=()=>start(cur.id);R.view=cur.play();R.draw()};
 R.draw=()=>{if(!R.view||R.over)return;try{R.view()}catch(e){console.error(e)}};
+/* ---------- stickers ----------
+   e0 et e1 : les derniers envois de chacun, [numéro croissant, sticker]. Le dernier de STK est le wizz. */
+const face=x=>`<circle cx="50" cy="50" r="44" fill="#ffd766"/>${x}`;
+const STK=[['Cœur',SYM[1][1]],
+['Bisou',face('<path d="M22 40q9-10 18 0M60 40q9-10 18 0" stroke="#2a0619" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M46 56q14 1 5 9 10 7-5 10" stroke="#2a0619" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M78 88c-28-18-10-34 0-20 10-14 28 2 0 20z" fill="#e8344e"/>')],
+['Mort de rire',face('<path d="M20 42l16-7M80 42l-16-7" stroke="#2a0619" stroke-width="6" stroke-linecap="round"/><path d="M24 54h52q-3 28-26 28T24 54z" fill="#2a0619"/><path d="M36 74q14-10 28 0-14 12-28 0z" fill="#ff6f59"/><path d="M14 48q-12 16-2 20 11-2 2-20zM86 48q12 16 2 20-11-2-2-20z" fill="#3aa3da"/>')],
+['Chat',SYM[6][1].replace('#2a0619','#ff9fb0').replace(/#ffd766/g,'#2a0619')],
+['Escargot : dépêche-toi !','<path d="M8 84q2-14 18-14h40q8-6 8-34h12q6 48-18 48z" fill="#8fd6d8"/><path d="M76 38l-4-20M84 38l6-19" stroke="#8fd6d8" stroke-width="5" stroke-linecap="round"/><circle cx="72" cy="16" r="5" fill="#fff1ea"/><circle cx="91" cy="17" r="5" fill="#fff1ea"/><circle cx="40" cy="50" r="28" fill="#ff8f7c"/><path d="M40 50q8-8 12 2t-12 14-20-14 18-22 26 14" stroke="#a8323f" stroke-width="6" fill="none" stroke-linecap="round"/>'],
+['Wizz : secouer son écran','<path d="M56 6L22 56h22l-8 38 42-52H54z" fill="#ffd766"/><path d="M14 26q-10 24 0 48M86 26q10 24 0 48" stroke="#ff6f59" stroke-width="7" fill="none" stroke-linecap="round"/>']];
+const WIZZ=5,pic=x=>`<svg viewBox="0 0 100 100">${x}</svg>`;
+const fly=(html,{x=50,y=45,z='min(46vw,220px)',o=.6,d=2600,up=false,tag='div'}={})=>{const e=document.createElement(tag);e.innerHTML=html;if(up)e.className='up';for(const[k,v]of Object.entries({x:x+'%',y:y+'%',z,o,d:d+'ms',a:Math.random()*30-15+'deg'}))e.style.setProperty('--'+k,v);$('#fly').append(e);setTimeout(()=>e.remove(),d)};
+const hearts=()=>{for(let i=0;i<12;i++)setTimeout(()=>fly(pic(SYM[1][1]),{x:5+Math.random()*90,y:95,z:28+Math.random()*34+'px',o:.8,d:2200,up:true}),i*90)};
+const receive=k=>{
+  if(k!==WIZZ)return STK[k]&&fly(pic(STK[k][1]),{x:28+Math.random()*44,y:28+Math.random()*40});
+  const p=$('#play');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');setTimeout(()=>p.classList.remove('shake'),700);try{navigator.vibrate?.([120,60,120])}catch{}
+  fly(`${esc(raw(1-R.me))} te secoue !`,{tag:'p',z:'90vw',o:.95});
+};
+const send=(k,b)=>{
+  const l=R.e[R.me];l.push([Math.max(Date.now(),(l.at(-1)?.[0]||0)+1),k]);l.splice(0,l.length-12);write('e'+R.me,{l:[...l]});moved=Date.now();
+  const q=b.getBoundingClientRect();fly(pic(STK[k][1]),{x:(q.left+q.width/2)/innerWidth*100,y:q.top/innerHeight*100,z:'54px',o:.9,d:1300,up:true});
+  b.disabled=true;setTimeout(()=>b.disabled=false,k===WIZZ?5000:350);
+};
+$('#stk').innerHTML=STK.map(([n,x],i)=>`<button aria-label="${n}">${pic(x)}</button>`).join('');
+$$('#stk button').forEach((b,k)=>b.onclick=()=>send(k,b));
+const bar=v=>$('#stk').hidden=!v;
 // N'écrit l'écran que si l'étape a changé : la saisie en cours reste intacte
-const step=(key,html,bind,full)=>{if(R.key===key)return false;R.key=key;stop();full?stage.innerHTML=html:screen(html);bind?.();return true};
+const step=(key,html,bind,full)=>{if(R.key===key)return false;R.key=key;stop();bar(/^(w|r|o|fin)/.test(key));full?stage.innerHTML=html:screen(html);bind?.();return true};
 const you=(t,s='À toi de jouer !')=>t===R.me?s:`${nm(t)} joue…`;
 const wait=()=>`<h3>C’est noté !</h3><p>On attend ${nm(1-R.me)}.</p>`;
 const ended=()=>{if(R.fin?.id!==R.part.id){R.fin={id:R.part.id};write('fin',R.fin)}};
@@ -434,7 +488,7 @@ const telEnd=(w,line,ms=900)=>{
   if(R.over)return;R.over=true;const id=R.part.id,g=cur.id;
   if(w===R.me&&R.s[w].last!==id){const s=structuredClone(R.s[w]);s.w={...s.w,[g]:(+s.w?.[g]||0)+1};s.last=id;R.s[w]=s;write('s'+w,s)}
   ended();
-  const show=()=>{tally();const d=document.createElement('div');d.className='end';d.innerHTML=`<div class="mid"><h3>${w==null?'Égalité !':w===R.me?'Tu as gagné !':esc(raw(w))+' gagne !'}</h3><p>${line}</p><div class="row"><button class="btn" id="again">Revanche</button><button class="btn alt" id="other">Autre jeu</button></div></div>`;stage.append(d);$('#again').onclick=()=>start(g);$('#other').onclick=home};
+  const show=()=>{tally();bar(true);const d=document.createElement('div');d.className='end';d.innerHTML=`<div class="mid"><h3>${w==null?'Égalité !':w===R.me?'Tu as gagné !':esc(raw(w))+' gagne !'}</h3><p>${line}</p><div class="row"><button class="btn" id="again">Revanche</button><button class="btn alt" id="other">Autre jeu</button></div></div>`;stage.append(d);$('#again').onclick=()=>start(g);$('#other').onclick=home};
   later(show,ms);
 };
 const some=(key,list,n)=>Array.from({length:n},()=>list.indexOf(draw(key,list)));
@@ -484,11 +538,11 @@ function telSea(){
 }
 
 // Manches simultanées : chacun répond de son côté, puis on révèle
-function rounds(total,ask,reveal,end){
+function rounds(total,ask,reveal,end,match){
   let n=null;const go=()=>{
     const a=R.of(R.me).m,b=R.of(1-R.me).m;n??=Math.min(a.length,b.length,total);
     if(n>=total)return end();if(a[n]==null)return ask(n);if(b[n]==null)return step('w'+n,wait());
-    step('r'+n,reveal(n)+`<button class="btn" id="nx">${n===total-1?'Voir le résultat':'Suivante'}</button>`,()=>$('#nx').onclick=()=>{n++;go()})};return go;
+    step('r'+n,reveal(n)+`<button class="btn" id="nx">${n===total-1?'Voir le résultat':'Suivante'}</button>`,()=>{$('#nx').onclick=()=>{n++;go()};if(match(n))hearts()})};return go;
 }
 function telKnow(){
   const Q=n=>KNOW[R.part.q[n]]||KNOW[0],opts=o=>`<div class="opts">${o.map(s=>`<button>${esc(s)}</button>`).join('')}</div>`,card=q=>`<div class="card">${esc(q)}</div>`;
@@ -496,13 +550,13 @@ function telKnow(){
   const pts=()=>[0,1].map(i=>R.of(i).m.filter((v,k)=>v%10===Math.floor(R.of(1-i).m[k]/10)).length);
   return rounds(8,n=>{const[q,o]=Q(n);if(R.key==='g'+n)return;step('a'+n,`<p>Question ${n+1} sur 8. Réponds pour toi.</p>${card(q)}${opts(o)}`,()=>$$('.opts button').forEach((b,i)=>b.onclick=()=>step('g'+n,`<p>Et ${nm(1-R.me)}, quelle est sa réponse ?</p>${card(q)}${opts(o)}`,()=>$$('.opts button').forEach((c,j)=>c.onclick=()=>put(d=>d.m.push(i*10+j))))))},
     n=>{const[q,o]=Q(n),a=R.of(R.me).m[n],b=R.of(1-R.me).m[n],A=Math.floor(a/10),B=Math.floor(b/10);return`<h3>${a%10===B?'Dans le mille !':'Raté !'}</h3>${card(q)}<p>${nm(1-R.me)} a répondu «\u00a0${esc(o[B])}\u00a0», tu avais parié «\u00a0${esc(o[a%10])}\u00a0».</p><p>Toi, c’était «\u00a0${esc(o[A])}\u00a0», et ${nm(1-R.me)} ${b%10===A?'l’a deviné':'ne l’a pas deviné'}.</p>`},
-    ()=>{const p=pts();telEnd(p[0]===p[1]?null:+(p[1]>p[0]),`${p[0]} bonnes réponses à ${p[1]}.`,0)});
+    ()=>{const p=pts();telEnd(p[0]===p[1]?null:+(p[1]>p[0]),`${p[0]} bonnes réponses à ${p[1]}.`,0)},n=>R.of(R.me).m[n]%10===Math.floor(R.of(1-R.me).m[n]/10));
 }
 function telWho(){
-  const q=n=>`<div class="card"><div><small>Qui de nous deux</small>${esc(WHO[R.part.q[n]]||WHO[0])}\u00a0?</div></div>`,same=()=>R.of(0).m.filter((v,i)=>v===R.of(1).m[i]).length;
+  const q=n=>`<div class="card"><div><small>Qui de nous deux</small>${esc(WHO[R.part.q[n]]||WHO[0])}\u00a0?</div></div>`,agree=n=>R.of(0).m[n]===R.of(1).m[n],same=()=>R.of(0).m.filter((v,i)=>agree(i)).length;
   return rounds(10,n=>step('a'+n,`<p>Question ${n+1} sur 10</p>${q(n)}<div class="opts"><button class="pa">${esc(raw(0))}</button><button class="pb">${esc(raw(1))}</button></div>`,()=>$$('.opts button').forEach((b,j)=>b.onclick=()=>put(d=>d.m.push(j)))),
-    n=>{const v=[0,1].map(i=>+!!R.of(i).m[n]);return`<h3>${v[0]===v[1]?'D’accord !':'Débat !'}</h3>${q(n)}<p>${nm(0)} a voté ${nm(v[0])}, ${nm(1)} a voté ${nm(v[1])}.</p>`},
-    ()=>{ended();const s=same();step('fin',`<h3>D’accord ${s} fois sur 10</h3><p>${s>7?'Vous vous connaissez par cœur.':s>4?'Il reste quelques débats à trancher.':'Vous avez de quoi discuter toute la nuit.'}</p><button class="btn" id="nw">Encore dix</button>`,()=>$('#nw').onclick=()=>start('qui'))});
+    n=>{const v=[0,1].map(i=>+!!R.of(i).m[n]);let k=0;while(k<=n&&agree(n-k))k++;return`<h3>${v[0]===v[1]?'D’accord !':'Débat !'}</h3>${q(n)}<p>${nm(0)} a voté ${nm(v[0])}, ${nm(1)} a voté ${nm(v[1])}.</p>${k>1?`<p>${k} fois d’accord d’affilée !</p>`:''}`},
+    ()=>{ended();const s=same();step('fin',`<h3>D’accord ${s} fois sur 10</h3><p>${s>7?'Vous vous connaissez par cœur.':s>4?'Il reste quelques débats à trancher.':'Vous avez de quoi discuter toute la nuit.'}</p><button class="btn" id="nw">Encore dix</button>`,()=>$('#nw').onclick=()=>start('qui'))},agree);
 }
 
 function telReflex(){
@@ -549,6 +603,9 @@ const TEL=[SEA,{...G('puissance-4'),play:telP4},{...G('dessin'),s:'Écris le mot
 /* ---------- connexion ---------- */
 const other=()=>raw(1-R.me);
 function lobby(){
+  // Version personnelle : les prénoms viennent du salon, jamais du code du site
+  if(S.perso&&R.ready)[0,1].forEach(i=>{const n=R.s[i].name;if(n&&n!==S.n[i]){S.n[i]=n;save()}});
+  const t=S.perso&&S.n[0]&&S.n[1]?S.n[0]+' & '+S.n[1]:'Nos soirées à deux';$('#title').textContent=document.title=t;$('#login').hidden=!!S.perso;$('#out').hidden=!S.perso;
   const w=tel?[0,1].map(i=>Object.values(R.s[i].w||{}).reduce((a,b)=>a+(+b||0),0)):Object.values(S.w).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]);$('#total').textContent=w.join(' – ');
   $('#m0').toggleAttribute('aria-current',!tel);$('#m1').toggleAttribute('aria-current',tel);$('#link').hidden=!tel;
   $('#foot').textContent=tel?'Les prénoms et les scores sont partagés entre vos deux appareils.':'Les prénoms et les scores restent sur cet appareil.';
@@ -559,11 +616,11 @@ function lobby(){
   $('#join').hidden=!live;if(live)$('#join').textContent='Rejoindre : '+live.n;$('#invite').hidden=!R.ready||R.here;$('#swap').hidden=!R.ready;$('#swap').textContent=`Je suis le joueur ${R.me?'rouge':'bleu'}`;
 }
 const refresh=()=>{if(cur){if(tel){tally();R.draw()}}else lobby()};
-const KEYS=['fin','j0','j1','s0','s1','partie'];
+const KEYS=['fin','j0','j1','s0','s1','e0','e1','partie'];
 // Qui ouvre un lien d'invitation prend la place bleue, sauf s'il connaît déjà ce salon
 const enter=()=>{
   const code=new URLSearchParams(location.search).get('s')||'',ok=/^[a-z0-9]{16}$/.test(code);
-  if(ok&&code!==S.room){S.room=code;S.me=1}
+  if(ok&&code!==S.room){S.room=code;S.me=1;S.perso=false}
   if(!S.room){S.room=[...crypto.getRandomValues(new Uint8Array(16))].map(v=>(v%36).toString(36)).join('');S.me=0}
   S.dev||=Math.random().toString(36).slice(2,12);save();R.room=S.room;R.me=S.me?1:0;
   if(!ok||code!==S.room)history.replaceState(null,'','?s='+S.room+location.hash);
@@ -573,6 +630,9 @@ const apply=(k,{v,d})=>{
   if(k==='fin')R.fin=d;
   else if(k==='partie'){const nw=d.id!==R.part?.id;R.part=d;return nw&&R.ready&&tel&&R.fin?.id!==d.id&&TEL.some(g=>g.id===d.g)}
   else if(k[0]==='j')R.j[i]=d;
+  else if(k[0]==='e'){const l=Array.isArray(d.l)?d.l:[],last=R.e[i].at(-1)?.[0]||0;R.e[i]=l;
+    // Au chargement, les anciens stickers ne rejouent pas
+    if(R.ready&&i!==R.me&&cur&&tel)l.filter(x=>x[0]>last).forEach((x,j)=>setTimeout(()=>receive(x[1]),j*220))}
   else R.s[i]=d;
 };
 let pollT,polling=false,again=false,moved=Date.now(),beat=0,fails=0;
@@ -605,9 +665,41 @@ async function poll(){
 document.addEventListener('visibilitychange',()=>{moved=Date.now();soon()});
 function connect(){if(!R.on){R.on=true;enter()}moved=Date.now();soon()}
 
+/* ---------- code secret ---------- */
+const load=async s=>{const r=await fetch('/api/salon?s='+s,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw 0;return(await r.json()).docs};
+const go=()=>location.replace(location.pathname+(S.room?'?s='+S.room:''));
+$('#code').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'');if(e.target.value.length===6)$('#lf').requestSubmit()};
+$('#lf').onsubmit=async e=>{
+  e.preventDefault();const c=$('#code'),b=$('#lf button'),say=t=>$('#lerr').textContent=t;if(b.disabled)return;b.disabled=true;say('');
+  try{
+    const r=await fetch('/api/entree',{method:'POST',body:JSON.stringify({code:c.value,room:S.room}),signal:AbortSignal.timeout(12000)}),d=await r.json();
+    if(r.ok){
+      const docs=await load(d.room).catch(()=>({}));$('#lf').hidden=true;$('#lwho').hidden=false;
+      $$('#lwho button').forEach((w,i)=>{w.textContent=docs['s'+i]?.d.name||['Joueur rouge','Joueur bleu'][i];w.onclick=()=>{S.room=d.room;S.me=i;S.perso=true;[0,1].forEach(j=>{const n=docs['s'+j]?.d.name;if(n)S.n[j]=n});save();go()}});
+    }else say(r.status===429?'Trop d’essais. Réessaie plus tard.':r.status===401?`Mauvais code. Encore ${d.left} essai${d.left>1?'s':''}.`:r.status===409?'Aucun code n’a encore été choisi.':'Ça ne répond pas. Réessaie dans un instant.');
+  }catch{say('Ça ne répond pas. Vérifie ta connexion.')}
+  c.value='';b.disabled=false;
+};
+$('#out').onclick=()=>{try{localStorage.removeItem(DECO)}catch{}S={...S,n:['',''],room:'',perso:false};save();go()};
+// Un lien vers un autre salon quitte la version personnelle
+{const c=new URLSearchParams(location.search).get('s');if(S.perso&&/^[a-z0-9]{16}$/.test(c||'')&&c!==S.room){S.room=c;S.me=1;S.perso=false;S.n=['',''];save()}}
+// Décor du couple : gardé en base, affiché en <img> pour qu'aucun script ne puisse s'y glisser
+const DECO='soirees-deco',svg=x=>'data:image/svg+xml,'+encodeURIComponent(x).replace(/[()']/g,c=>'%'+c.charCodeAt(0).toString(16));
+const dress=d=>{
+  if(!d?.hero)return;let i=$('.hero>img');if(!i){i=new Image;i.alt='';$('.hero>svg').after(i)}
+  i.onload=()=>$('.hero>svg').style.display='none';i.src=svg(d.hero);if(d.mot)$('#mot').textContent=d.mot;
+  $$('.frise').forEach(f=>{f.hidden=!d.motif;if(d.motif)f.style.backgroundImage=`url("${svg(d.motif)}")`});
+};
+if(S.perso&&S.room){
+  let old='';try{old=localStorage.getItem(DECO)||'';if(old)dress(JSON.parse(old))}catch{}
+  fetch('/api/entree?s='+S.room).then(r=>r.ok?r.json():{}).then(({deco})=>{const t=JSON.stringify(deco);if(deco&&t!==old){dress(deco);try{localStorage.setItem(DECO,t)}catch{}}}).catch(()=>{});
+}
+// Prénoms à jour dès l'accueil, même sans passer par « Chacun sur son tel »
+if(S.perso&&S.room)load(S.room).then(d=>{[0,1].forEach(i=>{const n=d['s'+i]?.d.name;if(n)S.n[i]=n});save();if(!cur&&S.perso)lobby()}).catch(()=>{});
+
 /* ---------- étagère ---------- */
 let homeY=0,shelf;
-const route=()=>{const k=location.hash.slice(1),was=tel;tel=k==='tel'||k.startsWith('tel-');const list=tel?TEL:GAMES,g=list.find(g=>(tel?'tel-':'')+g.id===k);
+const route=()=>{const k=location.hash.slice(1),was=tel;tel=k==='tel'||k.startsWith('tel-');bar(false);const list=tel?TEL:GAMES,g=list.find(g=>(tel?'tel-':'')+g.id===k);
   if(tel)connect();stop();stage.innerHTML='';R.view=null;if(!cur&&g)homeY=scrollY;cur=g||null;$('#home').hidden=!!g;$('#play').hidden=!g;
   if(shelf!==list){shelf=list;$('#boxes').innerHTML=list.map(g=>`<button class="box" style="--c:${g.c}" data-g="${g.id}"><svg viewBox="0 0 240 160" aria-hidden="true">${g.a}</svg><span><b>${g.n}</b><small>${g.s}</small></span></button>`).join('')}
   if(g){$('#gname').textContent=g.n;scrollTo(0,0);launch()}else{lobby();if(was===tel)scrollTo(0,homeY)}};

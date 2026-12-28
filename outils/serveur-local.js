@@ -7,6 +7,10 @@ const store = {};
 const run = ([cmd, key, field, value]) => {
   if (cmd === 'HSET') { (store[key] ||= {})[field] = value; return 1; }
   if (cmd === 'HGETALL') return Object.entries(store[key] || {}).flat();
+  if (cmd === 'HGET') return store[key]?.[field] ?? null;
+  if (cmd === 'HSETNX') { if (store[key]?.[field] != null) return 0; (store[key] ||= {})[field] = value; return 1; }
+  if (cmd === 'INCR') return store[key] = (store[key] || 0) + 1;
+  if (cmd === 'DECR') return store[key] = (store[key] || 0) - 1;
   return 1;
 };
 const body = async req => { let s = ''; for await (const c of req) s += c; return s; };
@@ -18,12 +22,13 @@ const fake = http.createServer(async (req, res) => {
   process.env.KV_REST_API_URL = `http://127.0.0.1:${fake.address().port}`;
   process.env.KV_REST_API_TOKEN = 'local';
 });
-const api = await import('../api/salon.js');
+const apis = { '/api/salon': await import('../api/salon.js'), '/api/entree': await import('../api/entree.js') };
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${port}`);
-  if (url.pathname === '/api/salon' && api[req.method]) {
-    const r = await api[req.method](new Request(url, { method: req.method, body: req.method === 'POST' ? await body(req) : undefined }));
+  const api = apis[url.pathname];
+  if (api?.[req.method]) {
+    const r = await api[req.method](new Request(url, { method: req.method, body: req.method !== 'GET' ? await body(req) : undefined }));
     res.writeHead(r.status, Object.fromEntries(r.headers));
     return res.end(await r.text());
   }
